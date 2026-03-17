@@ -18,7 +18,7 @@ if __name__ == "__main__":
     fname_csi = args.input_file_csi
     
     # stem = filename - extension
-    stem = Path(fname).stem
+    stem = Path(fname_si).stem
     # Extract runname from stem (runxxxx where xxxx is digits)
     match = re.search(r'run\d{4}', stem)
     if match:
@@ -29,9 +29,9 @@ if __name__ == "__main__":
     
     # Create a spark session with GPU
     # spark.sql.shuffle.partitions = number of cores is optimal
-    spark = SparkSession.builder.master("local[20]") \
-            .config("spark.driver.memory","10g") \
-            .config("spark.executor.memory","10g") \
+    spark = SparkSession.builder.master("local[30]") \
+            .config("spark.driver.memory","30g") \
+            .config("spark.executor.memory","30g") \
             .config("spark.sql.shuffle.partitions","20") \
             .config("spark.jars","/home/kyushu2026/opt/spark-oedo/scala_package/target/scala-2.13/spark-oedo-package_2.13-1.0.jar,/home/kyushu2026/opt/rapids/rapids-4-spark_2.13-25.10.0.jar") \
             .config("spark.rapids.sql.explain","NONE") \
