@@ -131,7 +131,7 @@ if __name__ == "__main__":
         ofname = stem.split("_")[0] + ("_si.parquet")
 
     rdf = rdf.withColumn("runname",F.lit(stem))
-    rdf.explain()
+    rdf.explain("formatted")
     rdf.printSchema()
     rdf.write.mode("overwrite").parquet(ofname)
     print(f"Written processed Si data to {ofname}")
